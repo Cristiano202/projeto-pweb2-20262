@@ -4,6 +4,7 @@ import { usuarioService } from '../services/usuarioService';
 import type { PaginaAnuncioResumo, UsuarioLogado } from '../types';
 import { Button } from '../components/ui';
 import { ProfileHeader, ProfileAdCard } from '../components/profile';
+import { AppHeader } from '../components/AppHeader';
 import './Profile.css';
 
 export function ProfilePage() {
@@ -47,16 +48,25 @@ export function ProfilePage() {
     setSearchParams(novaPagina === 1 ? {} : { pagina: String(novaPagina) });
   }
 
+  const cabecalho = (
+    <AppHeader>
+      <Link to="/vendas">
+        <Button type="button" variant="secondary">Voltar para anúncios</Button>
+      </Link>
+    </AppHeader>
+  );
+
   if (carregando) {
-    return <main className="profile-page"><div className="profile-status">Carregando perfil...</div></main>;
+    return <main className="profile-page">{cabecalho}<div className="profile-status">Carregando perfil...</div></main>;
   }
 
   if (erro || !usuario) {
-    return <main className="profile-page"><div className="profile-alert-error" role="alert">{erro || 'Perfil não encontrado.'}</div></main>;
+    return <main className="profile-page">{cabecalho}<div className="profile-alert-error" role="alert">{erro || 'Perfil não encontrado.'}</div></main>;
   }
 
   return (
     <main className="profile-page">
+      {cabecalho}
       <ProfileHeader
         nome={usuario.nome}
         curso={usuario.curso}

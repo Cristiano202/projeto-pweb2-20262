@@ -3,9 +3,10 @@ import { useNavigate } from 'react-router-dom';
 import { usuarioService } from '../services/usuarioService';
 import { listasService } from '../services/listasService';
 import { useAppDispatch } from '../store';
-import { atualizarUsuarioLogado } from '../store/authSlice';
+import { atualizarPerfilThunk } from '../store/authSlice';
 import type { Curso } from '../types';
 import { Button, Input } from '../components/ui';
+import { AppHeader } from '../components/AppHeader';
 import './Profile.css';
 
 export function ProfileEditPage() {
@@ -34,7 +35,7 @@ export function ProfileEditPage() {
         ]);
         if (ativo) {
           setNome(usuario.nome);
-          setCursoId(usuario.curso.id);
+          setCursoId(usuario.curso?.id ?? '');
           setTelefone(usuario.telefone || '');
           setFotoAtual(usuario.fotoUrl);
           setCursos(listaCursos);
@@ -84,48 +85,44 @@ export function ProfileEditPage() {
 
     try {
       setSalvando(true);
-      let usuarioAtualizado = await usuarioService.atualizarDados({
-        nome: nome.trim(),
-        cursoId: Number(cursoId),
-        telefone: telefone.trim() || null,
-      });
-
-      if (fotoNova) {
-        usuarioAtualizado = await usuarioService.atualizarFoto(fotoNova);
-      }
-
-      const cursoAtual = cursos.find((curso) => curso.id === usuarioAtualizado.curso.id);
-      dispatch(atualizarUsuarioLogado({
-        id: usuarioAtualizado.id,
-        nome: usuarioAtualizado.nome,
-        curso: cursoAtual?.nome,
-        telefone: usuarioAtualizado.telefone || undefined,
-        fotoUrl: usuarioAtualizado.fotoUrl || undefined,
-      }));
+      const usuarioAtualizado = await dispatch(atualizarPerfilThunk({
+        dados: {
+          nome: nome.trim(),
+          cursoId: Number(cursoId),
+          telefone: telefone.trim() || null,
+        },
+        foto: fotoNova || undefined,
+      })).unwrap();
 
       setSucesso('Perfil atualizado com sucesso.');
       setFotoNova(null);
-      setFotoAtual(usuarioAtualizado.fotoUrl);
+      setFotoAtual(usuarioAtualizado.fotoUrl || null);
       setPreviewFoto(null);
       window.setTimeout(() => navigate('/perfil', { replace: true }), 400);
-    } catch (err: any) {
-      setErro(err.response?.data?.mensagem || 'Não foi possível atualizar o perfil.');
+    } catch (err) {
+      setErro(
+        typeof err === 'object' && err !== null && 'mensagem' in err && typeof err.mensagem === 'string'
+          ? err.mensagem
+          : 'Não foi possível atualizar o perfil.'
+      );
     } finally {
       setSalvando(false);
     }
   }
 
   if (carregando) {
-    return <main className="profile-page"><div className="profile-status">Carregando perfil...</div></main>;
+    return <main className="profile-page"><AppHeader /><div className="profile-status">Carregando perfil...</div></main>;
   }
 
   return (
     <main className="profile-page">
       <section className="profile-edit-card">
-        <div className="profile-edit-heading">
-          <h1>Editar perfil</h1>
-          <p>Atualize seus dados e a foto exibida no marketplace.</p>
-        </div>
+        <AppHeader>
+          <div className="profile-edit-heading">
+            <h1>Editar perfil</h1>
+            <p>Atualize seus dados e a foto exibida no marketplace.</p>
+          </div>
+        </AppHeader>
 
         {erro && <div className="profile-alert-error" role="alert">{erro}</div>}
         {sucesso && <div className="profile-alert-success" role="status">{sucesso}</div>}

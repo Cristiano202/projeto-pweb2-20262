@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { usuarioService } from '../services/usuarioService';
 import type { AnuncioResumo, Perfil } from '../types';
 import { ProfileHeader, ProfileAdCard } from '../components/profile';
+import { Button } from '../components/ui';
+import { AppHeader } from '../components/AppHeader';
 import './Profile.css';
 
 export function PublicProfilePage() {
@@ -11,6 +13,13 @@ export function PublicProfilePage() {
   const [anuncios, setAnuncios] = useState<AnuncioResumo[]>([]);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState('');
+  const cabecalho = (
+    <AppHeader>
+      <Link to="/vendas">
+        <Button type="button" variant="secondary">Voltar para anúncios</Button>
+      </Link>
+    </AppHeader>
+  );
 
   useEffect(() => {
     let ativo = true;
@@ -39,11 +48,12 @@ export function PublicProfilePage() {
     return () => { ativo = false; };
   }, [id]);
 
-  if (carregando) return <main className="profile-page"><div className="profile-status">Carregando perfil...</div></main>;
-  if (erro || !perfil) return <main className="profile-page"><div className="profile-alert-error" role="alert">{erro || 'Perfil não encontrado.'}</div></main>;
+  if (carregando) return <main className="profile-page">{cabecalho}<div className="profile-status">Carregando perfil...</div></main>;
+  if (erro || !perfil) return <main className="profile-page">{cabecalho}<div className="profile-alert-error" role="alert">{erro || 'Perfil não encontrado.'}</div></main>;
 
   return (
     <main className="profile-page">
+      {cabecalho}
       <ProfileHeader
         nome={perfil.nome}
         curso={perfil.curso}

@@ -8,7 +8,7 @@
 .ui-input__label {
   font-size: 0.875rem;
   font-weight: 600;
-  color: #374151;
+  color: var(--text-h);
 }
 
 .ui-input__required {
@@ -21,23 +21,23 @@
   padding: 0.625rem 0.875rem;
   font-family: inherit;
   font-size: 0.9375rem;
-  color: #111827;
-  background-color: #ffffff;
-  border: 1px solid #d1d5db;
-  border-radius: 0.5rem;
+  color: var(--text-h);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.625rem;
   outline: none;
   box-sizing: border-box;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .ui-input__field:focus {
-  border-color: #16a34a;
-  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15);
+  border-color: var(--brand-600);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-600) 16%, transparent);
 }
 
 .ui-input__field:disabled {
-  background-color: #f3f4f6;
-  color: #6b7280;
+  background-color: var(--brand-50);
+  color: var(--text);
   cursor: not-allowed;
 }
 

@@ -8,7 +8,7 @@
 .ui-select__label {
   font-size: 0.875rem;
   font-weight: 600;
-  color: #374151;
+  color: var(--text-h);
 }
 
 .ui-select__required {
@@ -20,10 +20,10 @@
   width: 100%;
   box-sizing: border-box;
   padding: 0.625rem 2.25rem 0.625rem 0.875rem;
-  border: 1px solid #d1d5db;
-  border-radius: 0.5rem;
-  background-color: #fff;
-  color: #111827;
+  border: 1px solid var(--border);
+  border-radius: 0.625rem;
+  background-color: var(--surface);
+  color: var(--text-h);
   font-family: inherit;
   font-size: 0.9375rem;
   outline: none;
@@ -32,13 +32,13 @@
 }
 
 .ui-select__field:focus {
-  border-color: #16a34a;
-  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15);
+  border-color: var(--brand-600);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-600) 16%, transparent);
 }
 
 .ui-select__field:disabled {
-  background-color: #f3f4f6;
-  color: #6b7280;
+  background-color: var(--brand-50);
+  color: var(--text);
   cursor: not-allowed;
 }
 

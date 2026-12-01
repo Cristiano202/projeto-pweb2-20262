@@ -1,6 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { useAppSelector } from '../store';
 import { Button } from '../components/ui';
+import { AppHeader } from '../components/AppHeader';
 import './NotFoundPage.css';
 
 export function NotFoundPage() {
@@ -17,6 +18,7 @@ export function NotFoundPage() {
 
   return (
     <main className="not-found-page">
+      <AppHeader />
       <section className="not-found-card" role="main" aria-labelledby="not-found-title">
         <span className="not-found-code" aria-hidden="true">404</span>
         <p className="not-found-brand">BRICS DO IF</p>

@@ -3,8 +3,8 @@
   width: 100%;
   box-sizing: border-box;
   padding: 2rem;
-  background: #f8fafc;
-  color: #111827;
+  background: var(--bg);
+  color: var(--text-h);
   text-align: left;
 }
 
@@ -14,33 +14,20 @@
   margin: 0 auto;
   padding: 2rem;
   box-sizing: border-box;
-  border: 1px solid #e5e7eb;
-  border-radius: 12px;
-  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  background: var(--surface);
+  box-shadow: var(--shadow);
 }
 
-.anuncio-page-heading {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
-}
-
-.anuncio-page-heading h1 {
+.anuncio-page-heading__title h1 {
   margin: 0 0 0.5rem;
-  color: #111827;
+  color: var(--text-h);
   font-size: 1.75rem;
 }
 
-.anuncio-page-heading p {
-  color: #6b7280;
-}
-
-.anuncio-detail-topbar {
-  display: flex;
-  justify-content: flex-start;
-  margin-bottom: 1rem;
+.anuncio-page-heading__title p {
+  color: var(--text);
 }
 
 .anuncio-form {
@@ -58,7 +45,7 @@
 
 .anuncio-field > label,
 .anuncio-state-control > label {
-  color: #374151;
+  color: var(--text-h);
   font-size: 0.875rem;
   font-weight: 600;
 }
@@ -74,10 +61,10 @@
   width: 100%;
   box-sizing: border-box;
   padding: 0.625rem 0.875rem;
-  border: 1px solid #d1d5db;
-  border-radius: 0.5rem;
-  background: #fff;
-  color: #111827;
+  border: 1px solid var(--border);
+  border-radius: 0.625rem;
+  background: var(--surface);
+  color: var(--text-h);
   font: inherit;
 }
 
@@ -89,8 +76,8 @@
 .anuncio-field select:focus,
 .anuncio-field input:focus,
 .anuncio-state-control select:focus {
-  outline: 2px solid rgba(22, 163, 74, 0.35);
-  border-color: #16a34a;
+  outline: 2px solid color-mix(in srgb, var(--brand-600) 25%, transparent);
+  border-color: var(--brand-600);
 }
 
 .anuncio-form-grid {
@@ -129,13 +116,13 @@
 
 .anuncio-photo-heading h2 {
   margin: 0 0 0.25rem;
-  color: #111827;
+  color: var(--text-h);
   font-size: 1.125rem;
 }
 
 .anuncio-photo-heading p,
 .anuncio-photo-heading > span {
-  color: #6b7280;
+  color: var(--text);
   font-size: 0.8125rem;
 }
 
@@ -145,17 +132,17 @@
   align-self: flex-start;
   overflow: hidden;
   padding: 0.625rem 1rem;
-  border: 1px solid #d1d5db;
-  border-radius: 0.5rem;
-  background: #fff;
-  color: #1f2937;
+  border: 1px solid var(--accent-border);
+  border-radius: 0.625rem;
+  background: var(--surface);
+  color: var(--brand-800);
   font-size: 0.875rem;
   font-weight: 600;
   cursor: pointer;
 }
 
 .anuncio-file-picker:hover {
-  background: #f3f4f6;
+  background: var(--brand-50);
 }
 
 .anuncio-file-picker input {
@@ -183,8 +170,8 @@
   flex-direction: column;
   gap: 0.5rem;
   padding: 0.5rem;
-  border: 1px solid #e5e7eb;
-  border-radius: 8px;
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
 }
 
 .anuncio-photo-item img {
@@ -192,14 +179,14 @@
   height: 112px;
   object-fit: cover;
   border-radius: 5px;
-  background: #f3f4f6;
+  background: var(--brand-50);
 }
 
 .anuncio-photo-item label {
   display: flex;
   align-items: center;
   gap: 0.375rem;
-  color: #374151;
+  color: var(--text-h);
   font-size: 0.75rem;
 }
 
@@ -226,8 +213,8 @@
 
 .anuncio-gallery-main {
   overflow: hidden;
-  border-radius: 10px;
-  background: #f3f4f6;
+  border-radius: 0.375rem;
+  background: var(--brand-50);
 }
 
 .anuncio-gallery-main img {
@@ -252,13 +239,13 @@
   overflow: hidden;
   padding: 0;
   border: 2px solid transparent;
-  border-radius: 6px;
-  background: #f3f4f6;
+  border-radius: 0.5rem;
+  background: var(--brand-50);
   cursor: pointer;
 }
 
 .anuncio-gallery-thumbnail--selected {
-  border-color: #16a34a;
+  border-color: var(--brand-600);
 }
 
 .anuncio-gallery-thumbnail img {
@@ -275,13 +262,13 @@
 
 .anuncio-detail-info h1 {
   margin: 0.75rem 0;
-  color: #111827;
+  color: var(--text-h);
   font-size: 1.75rem;
 }
 
 .anuncio-detail-price {
   margin: 0.75rem 0;
-  color: #111827;
+  color: var(--brand-800);
   font-size: 1.5rem;
   font-weight: 700;
 }
@@ -297,7 +284,7 @@
 .anuncio-detail-local,
 .anuncio-detail-date {
   margin: 0.5rem 0;
-  color: #4b5563;
+  color: var(--text);
 }
 
 .anuncio-detail-description {
@@ -313,12 +300,12 @@
   gap: 0.75rem;
   margin-top: 1.5rem;
   padding: 1rem;
-  border: 1px solid #e5e7eb;
-  border-radius: 8px;
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
 }
 
 .anuncio-seller-card a {
-  color: #166534;
+  color: var(--brand-700);
   font-weight: 600;
 }
 
@@ -331,7 +318,7 @@
 
 .anuncio-interest-note {
   margin-top: 0.5rem;
-  color: #6b7280;
+  color: var(--text);
   font-size: 0.75rem;
 }
 
@@ -358,7 +345,7 @@
   max-width: 960px;
   margin: 2rem auto;
   padding: 2rem;
-  color: #6b7280;
+  color: var(--text);
   text-align: center;
 }
 
@@ -366,17 +353,17 @@
 .anuncio-card {
   min-width: 0;
   overflow: hidden;
-  border: 1px solid #e5e7eb;
-  border-radius: 10px;
-  background: #fff;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  background: var(--surface);
+  box-shadow: 0 2px 6px rgba(18, 57, 45, 0.04);
   transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
 }
 
 .anuncio-card:hover {
   transform: translateY(-2px);
-  border-color: #cbd5e1;
-  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+  border-color: var(--accent-border);
+  box-shadow: 0 12px 26px rgba(18, 57, 45, 0.11);
 }
 
 .anuncio-card__link {
@@ -390,8 +377,8 @@
   display: grid;
   place-items: center;
   overflow: hidden;
-  background: #f3f4f6;
-  color: #6b7280;
+  background: var(--brand-50);
+  color: var(--text);
   font-size: 0.875rem;
 }
 
@@ -415,14 +402,14 @@
 .anuncio-card__title {
   min-height: 2.7em;
   margin: 0 0 0.375rem;
-  color: #111827;
+  color: var(--text-h);
   font-size: 1rem;
   line-height: 1.35;
 }
 
 .anuncio-card__price {
   margin: 0.25rem 0;
-  color: #166534;
+  color: var(--brand-800);
   font-size: 1.125rem;
   font-weight: 700;
 }
@@ -430,7 +417,7 @@
 .anuncio-card__category,
 .anuncio-card__owner {
   margin: 0.25rem 0;
-  color: #6b7280;
+  color: var(--text);
   font-size: 0.875rem;
 }
 
@@ -458,9 +445,6 @@
     gap: 1rem;
   }
 
-  .anuncio-page-heading {
-    flex-direction: column;
-  }
 }
 
 @media (min-width: 981px) {

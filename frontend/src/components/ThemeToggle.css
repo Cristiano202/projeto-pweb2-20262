@@ -8,11 +8,11 @@
   gap: 0.5rem;
   min-height: 42px;
   padding: 0.625rem 0.875rem;
-  border: 1px solid #d1d5db;
-  border-radius: 9999px;
-  background: #ffffff;
-  color: #111827;
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.16);
+  border: 1px solid var(--accent-border);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  color: var(--brand-800);
+  box-shadow: var(--shadow);
   font-family: inherit;
   font-size: 0.875rem;
   font-weight: 700;
@@ -20,13 +20,13 @@
 }
 
 [data-theme='dark'] .theme-toggle {
-  border-color: #475569;
-  background: #1e293b;
-  color: #f8fafc;
+  border-color: var(--dark-border);
+  background: var(--dark-surface-elevated);
+  color: var(--dark-text);
 }
 
 .theme-toggle:focus-visible {
-  outline: 3px solid rgba(22, 163, 74, 0.35);
+  outline: 3px solid color-mix(in srgb, var(--brand-600) 30%, transparent);
   outline-offset: 2px;
 }
 

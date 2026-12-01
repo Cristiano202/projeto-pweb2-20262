@@ -87,7 +87,7 @@ O [`docker-compose.yml`](../docker-compose.yml) da raiz sobe dois serviços:
 
 | Área | Necessidade | Requisito |
 | --- | --- | --- |
-| Autenticação | Cadastro com validação do domínio `@academico.ifpb.edu.br`, login de estudante, login de administrador, lista de cursos | RF01, RF06 |
+| Autenticação | Cadastro com validação do domínio `@academico.ifpb.edu.br`, login de estudante (`POST /auth/login`), login de administrador (`POST /auth/admin/login`), lista de cursos | RF01, RF06 |
 | Perfil | Ver perfil próprio e de outros, editar dados, enviar foto | RF02 |
 | Anúncios | Criar e editar com 1 a 10 fotos e foto de capa, alterar estado, detalhe | RF03 |
 | Busca | Filtros por modalidade, categoria e faixa de preço; `ordem` (`data` ou `preco`) e `direcao` (`asc` ou `desc`); paginação | RF04 |
