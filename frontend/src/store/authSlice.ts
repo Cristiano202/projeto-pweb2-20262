@@ -1,5 +1,8 @@
 import { createAsyncThunk, createSlice, type PayloadAction } from '@reduxjs/toolkit';
+import axios from 'axios';
 import { api } from '../services/api';
+import { usuarioService } from '../services/usuarioService';
+import type { ApiErro, AtualizarUsuarioRequest, UsuarioLogado as UsuarioApi } from '../types';
 
 export type PerfilUsuario = 'ESTUDANTE' | 'ADMIN';
 
@@ -22,6 +25,25 @@ interface AuthState {
   errosCampos: Record<string, string>;
 }
 
+function mapearUsuario(usuario: UsuarioApi): UsuarioLogado {
+  return {
+    id: usuario.id,
+    nome: usuario.nome,
+    email: usuario.email,
+    curso: usuario.curso?.nome,
+    telefone: usuario.telefone || undefined,
+    fotoUrl: usuario.fotoUrl || undefined,
+    perfil: usuario.papel === 'administrador' ? 'ADMIN' : 'ESTUDANTE',
+  };
+}
+
+function erroDaApi(error: unknown, mensagemPadrao: string): ApiErro {
+  if (axios.isAxiosError<ApiErro>(error) && error.response?.data) {
+    return error.response.data;
+  }
+  return { mensagem: mensagemPadrao };
+}
+
 const initialState: AuthState = {
   usuario: JSON.parse(localStorage.getItem('usuario') || 'null'),
   token: localStorage.getItem('token'),
@@ -31,12 +53,18 @@ const initialState: AuthState = {
   errosCampos: {},
 };
 
+export const logout = createAsyncThunk('auth/logout', async () => {
+  localStorage.removeItem('token');
+  localStorage.removeItem('perfil');
+  localStorage.removeItem('usuario');
+});
+
 export const loginThunk = createAsyncThunk(
   'auth/login',
   async (credenciais: { email: string; senha: string }, { rejectWithValue }) => {
     try {
-      const { data } = await api.post('/auth/login', credenciais);
-      return data;
+      const { data } = await api.post<{ token: string; usuario: UsuarioApi }>('/auth/login', credenciais);
+      return { ...data, usuario: mapearUsuario(data.usuario) };
     } catch (err: any) {
       return rejectWithValue(
         err.response?.data || { mensagem: 'Erro ao realizar login', campos: {} }
@@ -49,17 +77,17 @@ export const loginAdminThunk = createAsyncThunk(
   'auth/loginAdmin',
   async (credenciais: { email: string; senha: string }, { rejectWithValue }) => {
     try {
-      const { data } = await api.post('/auth/login', credenciais);
-      const perfil = String(data.usuario?.perfil || data.usuario?.papel || '').toUpperCase();
+      const { data } = await api.post<{ token: string; usuario: UsuarioApi }>('/auth/admin/login', credenciais);
+      const usuario = mapearUsuario(data.usuario);
 
-      if (perfil !== 'ADMIN') {
+      if (usuario.perfil !== 'ADMIN') {
         return rejectWithValue({
           mensagem: 'Acesso negado: esta conta não possui perfil de administrador.',
           campos: {},
         });
       }
 
-      return data;
+      return { ...data, usuario };
     } catch (err: any) {
       return rejectWithValue(
         err.response?.data || { mensagem: 'Erro ao realizar login administrativo', campos: {} }
@@ -75,8 +103,8 @@ export const cadastroThunk = createAsyncThunk(
     { rejectWithValue }
   ) => {
     try {
-      const { data } = await api.post('/auth/cadastro', dados);
-      return data;
+      const { data } = await api.post<{ token: string; usuario: UsuarioApi }>('/auth/cadastro', dados);
+      return { ...data, usuario: mapearUsuario(data.usuario) };
     } catch (err: any) {
       return rejectWithValue(
         err.response?.data || { mensagem: 'Erro ao realizar cadastro', campos: {} }
@@ -95,11 +123,12 @@ export const restaurarSessaoThunk = createAsyncThunk(
     if (!token) return rejectWithValue(null);
 
     try {
-      const { data } = await api.get('/usuarios/me');
+      const { data } = await api.get<UsuarioApi>('/usuarios/eu');
+      const usuario = mapearUsuario(data);
       return {
         token,
-        usuario: data && typeof data === 'object' ? { ...usuarioSalvo, ...data } : usuarioSalvo,
-        perfil: perfilSalvo,
+        usuario,
+        perfil: usuario.perfil,
       };
     } catch (err: any) {
       if (err.response?.status === 401) {
@@ -113,20 +142,30 @@ export const restaurarSessaoThunk = createAsyncThunk(
   }
 );
 
+export const atualizarPerfilThunk = createAsyncThunk<
+  UsuarioLogado,
+  { dados: AtualizarUsuarioRequest; foto?: File },
+  { rejectValue: ApiErro }
+>('auth/atualizarPerfil', async ({ dados, foto }, { dispatch, rejectWithValue }) => {
+  try {
+    let usuario = await usuarioService.atualizarDados(dados);
+    dispatch(atualizarUsuarioLogado(mapearUsuario(usuario)));
+
+    if (foto) {
+      usuario = await usuarioService.atualizarFoto(foto);
+      dispatch(atualizarUsuarioLogado(mapearUsuario(usuario)));
+    }
+
+    return mapearUsuario(usuario);
+  } catch (error) {
+    return rejectWithValue(erroDaApi(error, 'Não foi possível atualizar o perfil.'));
+  }
+});
+
 const authSlice = createSlice({
   name: 'auth',
   initialState,
   reducers: {
-    logout(state) {
-      state.usuario = null;
-      state.token = null;
-      state.perfil = null;
-      state.erro = null;
-      state.errosCampos = {};
-      localStorage.removeItem('token');
-      localStorage.removeItem('perfil');
-      localStorage.removeItem('usuario');
-    },
     atualizarUsuarioLogado(state, action: PayloadAction<Partial<UsuarioLogado>>) {
       if (state.usuario) {
         state.usuario = { ...state.usuario, ...action.payload };
@@ -204,6 +243,31 @@ const authSlice = createSlice({
         state.usuario = action.payload.usuario;
         state.perfil = action.payload.perfil;
       })
+      .addCase(atualizarPerfilThunk.pending, (state) => {
+        state.carregando = true;
+        state.erro = null;
+        state.errosCampos = {};
+      })
+      .addCase(atualizarPerfilThunk.fulfilled, (state, action) => {
+        state.carregando = false;
+        state.usuario = action.payload;
+        state.perfil = action.payload.perfil;
+        localStorage.setItem('usuario', JSON.stringify(action.payload));
+        localStorage.setItem('perfil', action.payload.perfil);
+      })
+      .addCase(atualizarPerfilThunk.rejected, (state, action) => {
+        state.carregando = false;
+        state.erro = action.payload?.mensagem || 'Não foi possível atualizar o perfil.';
+        state.errosCampos = action.payload?.campos || {};
+      })
+      .addCase(logout.fulfilled, (state) => {
+        state.usuario = null;
+        state.token = null;
+        state.perfil = null;
+        state.carregando = false;
+        state.erro = null;
+        state.errosCampos = {};
+      })
       .addCase(restaurarSessaoThunk.rejected, (state) => {
         state.token = null;
         state.usuario = null;
@@ -212,5 +276,5 @@ const authSlice = createSlice({
   },
 });
 
-export const { logout, atualizarUsuarioLogado, limparErrosAuth } = authSlice.actions;
+export const { atualizarUsuarioLogado, limparErrosAuth } = authSlice.actions;
 export default authSlice.reducer;

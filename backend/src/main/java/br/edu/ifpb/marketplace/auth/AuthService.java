@@ -41,10 +41,19 @@ public class AuthService {
         return sessao(id, Papel.estudante);
     }
 
-    /** Login de estudante. O administrador terá login próprio (etapa 2). */
+    /** Login de estudante. */
     public SessaoResposta login(LoginRequest dados) {
         UsuarioRegistro usuario = usuarios.porEmail(normalizar(dados.email()))
                 .filter(u -> u.papel() == Papel.estudante)
+                .filter(u -> senhas.matches(dados.senha(), u.senhaHash()))
+                .orElseThrow(() -> ErroApi.naoAutenticado("E-mail ou senha incorretos."));
+        return sessao(usuario.id(), usuario.papel());
+    }
+
+    /** Login restrito a contas provisionadas como administradoras. */
+    public SessaoResposta loginAdministrador(LoginRequest dados) {
+        UsuarioRegistro usuario = usuarios.porEmail(normalizar(dados.email()))
+                .filter(u -> u.papel() == Papel.administrador)
                 .filter(u -> senhas.matches(dados.senha(), u.senhaHash()))
                 .orElseThrow(() -> ErroApi.naoAutenticado("E-mail ou senha incorretos."));
         return sessao(usuario.id(), usuario.papel());

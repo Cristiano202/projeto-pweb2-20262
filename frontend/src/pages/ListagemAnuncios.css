@@ -3,8 +3,8 @@
   width: 100%;
   box-sizing: border-box;
   padding: 2rem;
-  background: #f8fafc;
-  color: #111827;
+  background: var(--bg);
+  color: var(--text-h);
   text-align: left;
 }
 
@@ -14,21 +14,13 @@
   margin: 0 auto;
 }
 
-.listagem-header {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1.25rem;
-}
-
-.listagem-header h1 {
+.app-header__page-content h1 {
   margin: 0;
-  color: #111827;
-  font-size: 2rem;
+  color: var(--text-h);
+  font-size: 1.875rem;
+  letter-spacing: -0.035em;
 }
 
-.listagem-header a,
 .listagem-filtros-acoes,
 .listagem-vazia button {
   text-decoration: none;
@@ -44,9 +36,47 @@
   text-decoration: none;
 }
 
+.listagem-header-acoes .listagem-perfil {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 42px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font-weight: 600;
+}
+
+.listagem-perfil-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: var(--brand-100);
+  color: var(--brand-800);
+  font-weight: 700;
+}
+
+.listagem-perfil-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.listagem-perfil-nome {
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .listagem-eyebrow {
   margin: 0 0 0.25rem;
-  color: #16a34a;
+  color: var(--brand-700);
   font-size: 0.8125rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -57,36 +87,38 @@
   display: flex;
   gap: 0.25rem;
   margin-bottom: 1rem;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid var(--border);
 }
 
 .listagem-tabs a {
   padding: 0.75rem 1rem;
   border-bottom: 2px solid transparent;
-  color: #6b7280;
+  color: var(--text);
   text-decoration: none;
   font-weight: 600;
 }
 
 .listagem-tabs a.active {
-  border-bottom-color: #16a34a;
-  color: #166534;
+  border-bottom-color: var(--brand-600);
+  color: var(--brand-800);
 }
 
 .listagem-filtros {
   display: grid;
-  grid-template-columns: 1.2fr 1fr 1fr 1fr 0.75fr auto;
+  grid-template-columns: 1.2fr repeat(4, 1fr) 0.75fr auto;
   align-items: end;
   gap: 0.75rem;
   margin-bottom: 1.25rem;
   padding: 1rem;
-  border: 1px solid #e5e7eb;
-  border-radius: 10px;
-  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  background: var(--surface);
+  box-shadow: var(--shadow);
 }
 
 .listagem-precos {
   display: grid;
+  grid-column: span 2;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.75rem;
 }
@@ -100,7 +132,7 @@
 
 .listagem-resumo {
   margin-bottom: 0.75rem;
-  color: #6b7280;
+  color: var(--text);
   font-size: 0.875rem;
 }
 
@@ -127,7 +159,7 @@
 }
 
 .listagem-paginas > span {
-  color: #9ca3af;
+  color: var(--text);
 }
 
 .listagem-pagina {
@@ -145,16 +177,17 @@
 .listagem-alert {
   margin-top: 1rem;
   padding: 2.5rem 1.5rem;
-  border: 1px solid #e5e7eb;
-  border-radius: 10px;
-  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  background: var(--surface);
+  box-shadow: var(--shadow);
   text-align: center;
-  color: #6b7280;
+  color: var(--text);
 }
 
 .listagem-vazia h2 {
   margin: 0 0 0.5rem;
-  color: #111827;
+  color: var(--text-h);
 }
 
 .listagem-vazia p {
@@ -174,10 +207,11 @@
 
 @media (max-width: 720px) {
   .listagem-page { padding: 1rem; }
-  .listagem-header { align-items: flex-start; }
-  .listagem-header h1 { font-size: 1.5rem; }
+  .app-header__page-content h1 { font-size: 1.5rem; }
+  .listagem-header-acoes { flex-wrap: wrap; }
   .listagem-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .listagem-filtros { grid-template-columns: 1fr; }
+  .listagem-precos { grid-column: auto; }
   .listagem-filtros-acoes { height: auto; }
   .listagem-paginacao {
     flex-wrap: wrap;
@@ -197,7 +231,6 @@
 }
 
 @media (max-width: 480px) {
-  .listagem-header { flex-direction: column; }
   .listagem-grid { grid-template-columns: 1fr; }
   .listagem-precos { grid-template-columns: 1fr; }
 }

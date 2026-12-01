@@ -17,7 +17,9 @@ api.interceptors.response.use(
   (error) => {
     const status = error.response?.status;
     const url = String(error.config?.url || '');
-    const ehRotaAuth = url.includes('/auth/login') || url.includes('/auth/cadastro');
+    const ehRotaAuth = url.includes('/auth/login')
+      || url.includes('/auth/admin/login')
+      || url.includes('/auth/cadastro');
 
     if (status === 401 && !ehRotaAuth) {
       const perfilAnterior = localStorage.getItem('perfil');

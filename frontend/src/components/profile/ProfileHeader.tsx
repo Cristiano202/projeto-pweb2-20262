@@ -4,7 +4,7 @@ import '../../pages/Profile.css';
 
 export interface ProfileHeaderProps {
   nome: string;
-  curso: Curso;
+  curso: Curso | null;
   telefone?: string | null;
   fotoUrl?: string | null;
   actions?: ReactNode;
@@ -26,7 +26,7 @@ export function ProfileHeader({
       </div>
       <div className="profile-info">
         <h1>{nome}</h1>
-        <p><strong>Curso:</strong> {curso.nome}</p>
+        <p><strong>Curso:</strong> {curso?.nome ?? 'Não informado'}</p>
         {telefone && <p><strong>Contato:</strong> {telefone}</p>}
       </div>
       {actions && <div className="profile-edit-link">{actions}</div>}

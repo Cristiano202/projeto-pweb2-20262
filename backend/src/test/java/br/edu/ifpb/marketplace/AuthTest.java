@@ -6,6 +6,8 @@ import java.util.Map;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.simple.JdbcClient;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 import br.edu.ifpb.marketplace.auth.TokenService;
 import br.edu.ifpb.marketplace.usuario.Papel;
@@ -14,6 +16,12 @@ class AuthTest extends IntegracaoBase {
 
     @Autowired
     TokenService tokens;
+
+    @Autowired
+    JdbcClient jdbc;
+
+    @Autowired
+    PasswordEncoder senhas;
 
     @Test
     void rejeitaEmailForaDoDominioESenhaCurta() {
@@ -81,6 +89,28 @@ class AuthTest extends IntegracaoBase {
 
         assertThat(r.status()).isEqualTo(401);
         assertThat(r.<String>json("$.mensagem")).isEqualTo("E-mail ou senha incorretos.");
+    }
+
+    @Test
+    void loginAdministrativoRestauraSessaoMasNaoAbreRotasDeEstudante() {
+        jdbc.sql("""
+                INSERT INTO usuario (nome, email, senha_hash, papel, curso_id)
+                VALUES (?, ?, ?, 'administrador', NULL)
+                """)
+                .params("Administrador de Teste", "admin@teste.invalid", senhas.encode(SENHA_CARGA))
+                .update();
+
+        Resposta login = api.postJson("/auth/admin/login", null, """
+                {"email": "admin@teste.invalid", "senha": "%s"}""".formatted(SENHA_CARGA));
+
+        assertThat(login.status()).isEqualTo(200);
+        assertThat(login.<String>json("$.usuario.papel")).isEqualTo("administrador");
+        String token = login.json("$.token");
+        assertThat(api.get("/usuarios/eu", token).status()).isEqualTo(200);
+        assertThat(api.get("/anuncios?modalidade=venda", token).status()).isEqualTo(403);
+        assertThat(api.postJson("/auth/login", null, """
+                {"email": "admin@teste.invalid", "senha": "%s"}""".formatted(SENHA_CARGA)).status())
+                .isEqualTo(401);
     }
 
     @Test

@@ -12,6 +12,7 @@ import { EditarAnuncioPage } from '../pages/EditarAnuncioPage';
 import { ListagemAnunciosPage } from '../pages/ListagemAnunciosPage';
 import { NotFoundPage } from '../pages/NotFoundPage';
 import { RootRedirect } from './RootRedirect';
+import { AppHeader } from '../components/AppHeader';
 
 export function AppRoutes() {
   return (
@@ -42,11 +43,14 @@ export function AppRoutes() {
         {/* Rotas Protegidas - Administrador */}
         <Route element={<ProtectedRoute perfisPermitidos={['ADMIN']} />}>
           <Route path="/admin" element={<Navigate to="/admin/anuncios" replace />} />
-          <Route path="/admin/anuncios" element={<div>Painel Administrativo</div>} />
+          <Route path="/admin/anuncios" element={<main><AppHeader><h1>Painel Administrativo</h1></AppHeader></main>} />
+          <Route path="/admin/*" element={<NotFoundPage />} />
         </Route>
 
-        {/* Página 404 */}
-        <Route path="*" element={<NotFoundPage />} />
+        {/* Rotas desconhecidas também exigem sessão e respeitam o perfil */}
+        <Route element={<ProtectedRoute perfisPermitidos={['ESTUDANTE']} />}>
+          <Route path="*" element={<NotFoundPage />} />
+        </Route>
       </Routes>
     </BrowserRouter>
   );

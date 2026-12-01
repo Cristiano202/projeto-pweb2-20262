@@ -3,18 +3,30 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #f3f4f6;
+  background:
+    radial-gradient(ellipse at 18% 18%, color-mix(in srgb, var(--brand-600) 9%, transparent), transparent 34%),
+    var(--bg);
   padding: 1.5rem;
 }
 
 .auth-card {
+  position: relative;
   width: 100%;
   max-width: 440px;
-  background-color: #ffffff;
-  border-radius: 12px;
+  overflow: hidden;
+  background-color: var(--surface);
+  border-radius: 0.375rem;
   padding: 2.5rem;
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
-  border: 1px solid #e5e7eb;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.auth-card::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 5px;
+  background: linear-gradient(90deg, var(--brand-950), var(--brand-600), #a8d7a2);
+  content: '';
 }
 
 .auth-header {
@@ -23,15 +35,16 @@
 }
 
 .auth-title {
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: #111827;
+  font-size: 1.625rem;
+  font-weight: 750;
+  letter-spacing: 0.025em;
+  color: var(--brand-950);
   margin: 0;
 }
 
 .auth-subtitle {
   font-size: 0.875rem;
-  color: #6b7280;
+  color: var(--text);
   margin-top: 0.5rem;
 }
 
@@ -60,24 +73,28 @@
 .auth-select-label {
   font-size: 0.875rem;
   font-weight: 500;
-  color: #374151;
+  color: var(--text-h);
 }
 
 .auth-select {
   width: 100%;
   padding: 0.625rem 0.875rem;
   font-size: 0.875rem;
-  border: 1px solid #d1d5db;
-  border-radius: 6px;
-  background-color: #ffffff;
-  color: #111827;
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  background-color: var(--surface);
+  color: var(--text-h);
   outline: none;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
+.auth-card .ui-input__field {
+  border-radius: 0.375rem;
+}
+
 .auth-select:focus {
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  border-color: var(--brand-600);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-600) 16%, transparent);
 }
 
 .auth-select--error {
@@ -92,11 +109,11 @@
   margin-top: 1.75rem;
   text-align: center;
   font-size: 0.875rem;
-  color: #4b5563;
+  color: var(--text);
 }
 
 .auth-link {
-  color: #2563eb;
+  color: var(--brand-700);
   font-weight: 500;
   text-decoration: none;
   margin-left: 0.25rem;
@@ -104,4 +121,10 @@
 
 .auth-link:hover {
   text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .auth-card {
+    padding: 2rem 1.25rem 1.5rem;
+  }
 }

@@ -6,7 +6,7 @@ export interface UsuarioLogado {
   id: number;
   nome: string;
   email: string;
-  curso: Curso;
+  curso: Curso | null;
   telefone: string | null;
   fotoUrl: string | null;
   papel: PapelUsuario;

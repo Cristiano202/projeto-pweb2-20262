@@ -15,7 +15,7 @@ import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/auth")
-@Tag(name = "Autenticação", description = "Cadastro e login de estudantes. Públicos, sem token.")
+@Tag(name = "Autenticação", description = "Cadastro de estudantes e login. Públicos, sem token.")
 @SecurityRequirements
 public class AuthController {
 
@@ -42,5 +42,13 @@ public class AuthController {
     @ApiResponse(responseCode = "401", description = "E-mail ou senha incorretos")
     public SessaoResposta login(@Valid @RequestBody LoginRequest dados) {
         return service.login(dados);
+    }
+
+    @PostMapping("/admin/login")
+    @Operation(summary = "Login de administrador")
+    @ApiResponse(responseCode = "200", description = "Autenticado")
+    @ApiResponse(responseCode = "401", description = "E-mail ou senha incorretos")
+    public SessaoResposta loginAdministrador(@Valid @RequestBody LoginRequest dados) {
+        return service.loginAdministrador(dados);
     }
 }

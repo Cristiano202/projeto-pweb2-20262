@@ -53,7 +53,7 @@
 }
 
 .ui-badge--primary {
-  background-color: #ede9fe;
-  color: #6d28d9;
-  border: 1px solid #ddd6fe;
+  background-color: var(--brand-100);
+  color: var(--brand-800);
+  border: 1px solid var(--accent-border);
 }

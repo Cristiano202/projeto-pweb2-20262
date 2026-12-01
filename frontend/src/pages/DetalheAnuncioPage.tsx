@@ -9,6 +9,7 @@ import {
   limparAnuncioDetalhe,
 } from '../store/anunciosSlice';
 import type { EstadoAnuncio } from '../types';
+import { AppHeader } from '../components/AppHeader';
 
 export function DetalheAnuncioPage() {
   const { id } = useParams();
@@ -32,16 +33,22 @@ export function DetalheAnuncioPage() {
     await dispatch(alterarEstadoAnuncioThunk({ id, dados: { estado } }));
   }
 
+  const cabecalho = (
+    <AppHeader>
+      <Button type="button" variant="secondary" onClick={() => navigate(-1)}>Voltar</Button>
+    </AppHeader>
+  );
+
   if (carregando && !anuncioDetalhe) {
-    return <main className="anuncio-page"><div className="anuncio-page-status">Carregando anúncio...</div></main>;
+    return <main className="anuncio-page">{cabecalho}<div className="anuncio-page-status">Carregando anúncio...</div></main>;
   }
 
   if (erro && !anuncioDetalhe) {
-    return <main className="anuncio-page"><div className="anuncio-page-content anuncio-alert-error" role="alert">{erro}</div></main>;
+    return <main className="anuncio-page">{cabecalho}<div className="anuncio-page-content anuncio-alert-error" role="alert">{erro}</div></main>;
   }
 
   if (!anuncioDetalhe) {
-    return <main className="anuncio-page"><div className="anuncio-page-status">Anúncio não encontrado.</div></main>;
+    return <main className="anuncio-page">{cabecalho}<div className="anuncio-page-status">Anúncio não encontrado.</div></main>;
   }
 
   const anuncio = anuncioDetalhe;
@@ -53,9 +60,7 @@ export function DetalheAnuncioPage() {
   return (
     <main className="anuncio-page">
       <article className="anuncio-page-content">
-        <div className="anuncio-detail-topbar">
-          <Button type="button" variant="secondary" onClick={() => navigate(-1)}>Voltar</Button>
-        </div>
+        {cabecalho}
         <div className="anuncio-detail-layout">
           <AnuncioGallery
             titulo={anuncio.titulo}

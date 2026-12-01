@@ -5,6 +5,7 @@ import type {
   EstadoConservacaoValor,
   FotoAnuncio,
   ModalidadeAnuncio,
+  OpcaoEstadoConservacao,
 } from '../../types';
 import { Button, Input } from '../ui';
 import './Anuncios.css';
@@ -25,6 +26,7 @@ export interface AnuncioFormValues {
 
 interface AnuncioFormProps {
   categorias: Categoria[];
+  estadosConservacao: OpcaoEstadoConservacao[];
   initialAnuncio?: AnuncioDetalhe;
   initialModalidade?: ModalidadeAnuncio;
   carregando?: boolean;
@@ -33,18 +35,13 @@ interface AnuncioFormProps {
   onSubmit: (values: AnuncioFormValues) => void;
 }
 
-const estadosConservacao: { valor: EstadoConservacaoValor; rotulo: string }[] = [
-  { valor: 'novo', rotulo: 'Novo' },
-  { valor: 'seminovo', rotulo: 'Seminovo' },
-  { valor: 'usado', rotulo: 'Usado' },
-];
-
 const tiposFotoPermitidos = ['image/jpeg', 'image/png', 'image/webp'];
 const tamanhoMaximoFoto = 5 * 1024 * 1024;
 const quantidadeMaximaFotos = 10;
 
 export function AnuncioForm({
   categorias,
+  estadosConservacao,
   initialAnuncio,
   initialModalidade = 'venda',
   carregando = false,
@@ -56,8 +53,8 @@ export function AnuncioForm({
   const [descricao, setDescricao] = useState(initialAnuncio?.descricao ?? '');
   const [modalidade, setModalidade] = useState<ModalidadeAnuncio>(initialAnuncio?.modalidade ?? initialModalidade);
   const [preco, setPreco] = useState(initialAnuncio?.preco?.toString() ?? '');
-  const [estadoConservacao, setEstadoConservacao] = useState<EstadoConservacaoValor>(
-    initialAnuncio?.estadoConservacao ?? 'usado'
+  const [estadoConservacao, setEstadoConservacao] = useState<EstadoConservacaoValor | ''>(
+    initialAnuncio?.estadoConservacao ?? estadosConservacao[0]?.valor ?? ''
   );
   const [categoriaId, setCategoriaId] = useState(
     initialAnuncio?.categoria.id ?? categorias[0]?.id ?? 0
@@ -139,6 +136,10 @@ export function AnuncioForm({
     setErroLocal('');
 
     const totalFotos = fotosMantidas.length + fotosNovas.length;
+    if (!estadoConservacao) {
+      setErroLocal('Selecione o estado de conservação.');
+      return;
+    }
     if (totalFotos < 1 || totalFotos > quantidadeMaximaFotos) {
       setErroLocal('Adicione entre 1 e 10 fotos ao anúncio.');
       return;
@@ -236,9 +237,10 @@ export function AnuncioForm({
           <select
             id="anuncio-conservacao"
             value={estadoConservacao}
-            onChange={(event) => setEstadoConservacao(event.target.value as EstadoConservacaoValor)}
+            onChange={(event) => setEstadoConservacao(event.target.value as EstadoConservacaoValor | '')}
             required
           >
+            {!estadoConservacao && <option value="">Selecione o estado</option>}
             {estadosConservacao.map((estado) => (
               <option key={estado.valor} value={estado.valor}>{estado.rotulo}</option>
             ))}

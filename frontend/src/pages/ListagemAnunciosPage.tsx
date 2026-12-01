@@ -2,9 +2,11 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { anuncioService } from '../services/anuncioService';
 import { listasService } from '../services/listasService';
+import { useAppSelector } from '../store';
 import type { Categoria, ModalidadeAnuncio, PaginaAnuncioResumo } from '../types';
 import { AnuncioCard } from '../components/anuncios';
 import { Button, Input, Select } from '../components/ui';
+import { AppHeader } from '../components/AppHeader';
 import './ListagemAnuncios.css';
 
 interface ListagemAnunciosPageProps {
@@ -13,6 +15,7 @@ interface ListagemAnunciosPageProps {
 
 export function ListagemAnunciosPage({ modalidade }: ListagemAnunciosPageProps) {
   const navigate = useNavigate();
+  const usuario = useAppSelector((state) => state.auth.usuario);
   const [searchParams, setSearchParams] = useSearchParams();
   const [categorias, setCategorias] = useState<Categoria[]>([]);
   const [resultado, setResultado] = useState<PaginaAnuncioResumo | null>(null);
@@ -111,17 +114,24 @@ export function ListagemAnunciosPage({ modalidade }: ListagemAnunciosPageProps) 
   return (
     <main className="listagem-page">
       <div className="listagem-container">
-        <header className="listagem-header">
+        <AppHeader>
           <div>
-            <p className="listagem-eyebrow">BRICS DO IF</p>
             <h1>{titulo}</h1>
           </div>
 
           <div className="listagem-header-acoes">
             <Button type="button" variant="secondary" onClick={() => navigate(-1)}>Voltar</Button>
             <Link to="/anuncios/novo"><Button type="button">Anunciar item</Button></Link>
+            <Link className="listagem-perfil" to="/perfil" aria-label={`Abrir perfil de ${usuario?.nome || 'usuário'}`}>
+              <span className="listagem-perfil-avatar" aria-hidden="true">
+                {usuario?.fotoUrl
+                  ? <img src={usuario.fotoUrl} alt="" />
+                  : (usuario?.nome?.charAt(0).toUpperCase() || 'U')}
+              </span>
+              <span className="listagem-perfil-nome">{usuario?.nome || 'Meu perfil'}</span>
+            </Link>
           </div>
-        </header>
+        </AppHeader>
 
         <nav className="listagem-tabs" aria-label="Tipo de anúncio">
           <Link className={modalidade === 'venda' ? 'active' : ''} to="/vendas">Vendas</Link>
